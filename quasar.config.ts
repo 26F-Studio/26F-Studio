@@ -8,6 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { readFileSync, writeFileSync } from 'fs';
 import { sync } from 'globby';
 import { resolve } from 'path';
+import type { HttpProxy } from 'vite';
 
 // noinspection JSUnusedGlobalSymbols
 export default configure((ctx) => {
@@ -18,7 +19,7 @@ export default configure((ctx) => {
     // app boot file (/src/boot)
     // → boot files are part of "main.js"
     // https://v2.quasar.dev/quasar-cli-vite/boot-files
-    boot: ['axios', 'bus', 'i18n', 'ws'],
+    boot: ['axios', 'bus', 'i18n', 'account-session'],
 
     // https://v2.quasar.dev/quasar-cli-vite/quasar-config-js#css
     css: ['app.scss'],
@@ -84,7 +85,11 @@ export default configure((ctx) => {
 
       // publicPath: '/',
       // analyze: true,
-      // env: {},
+      env: {
+        TESSERA_ORIGIN: process.env.TESSERA_ORIGIN || '',
+        CADENCE_ORIGIN: process.env.CADENCE_ORIGIN || '',
+        TESSERA_ISSUER: process.env.TESSERA_ISSUER || '',
+      },
       // rawDefine: {}
       // ignorePublicFolder: true,
       // minify: false,
@@ -130,8 +135,27 @@ export default configure((ctx) => {
 
     // Full list of options: https://v2.quasar.dev/quasar-cli-vite/quasar-config-js#devServer
     devServer: {
+      host: '127.0.0.1',
       // https: true
       open: false, // opens a browser window automatically
+      proxy: {
+        ...(process.env.TESSERA_PROXY_TARGET ? {
+          '/api/auth': { target: process.env.TESSERA_PROXY_TARGET, changeOrigin: false },
+          '/v1': { target: process.env.TESSERA_PROXY_TARGET, changeOrigin: false },
+        } : {}),
+        ...(process.env.CADENCE_PROXY_TARGET ? {
+          '/cadence': {
+            target: process.env.CADENCE_PROXY_TARGET,
+            changeOrigin: false,
+            ws: true,
+            rewrite: (path: string) => path.replace(/^\/cadence/, ''),
+            configure(proxy: HttpProxy.Server) {
+              proxy.on('proxyReq', request => request.removeHeader('cookie'));
+              proxy.on('proxyReqWs', request => request.removeHeader('cookie'));
+            },
+          },
+        } : {}),
+      },
     },
 
     // https://v2.quasar.dev/quasar-cli-vite/quasar-config-js#framework
@@ -149,7 +173,7 @@ export default configure((ctx) => {
       // directives: [],
 
       // Quasar plugins
-      plugins: [],
+      plugins: ['Dialog'],
     },
 
     // animations: 'all', // --- includes all animations
@@ -171,7 +195,7 @@ export default configure((ctx) => {
 
     // https://v2.quasar.dev/quasar-cli-vite/developing-pwa/configuring-pwa
     pwa: {
-      workboxMode: 'GenerateSW', // 'GenerateSW' or 'InjectManifest'
+      workboxMode: 'InjectManifest',
       // swFilename: 'sw.js',
       // manifestFilename: 'manifest.json'
       // extendManifestJson (json) {},
@@ -179,7 +203,10 @@ export default configure((ctx) => {
       injectPwaMetaTags: true,
       // extendPWACustomSWConf (esbuildConf) {},
       // extendGenerateSWOptions (cfg) {},
-      // extendInjectManifestOptions (cfg) {}
+      extendInjectManifestOptions(options) {
+        options.globPatterns = ['**/*.{js,css,html,png,ico,svg,woff2,ttf}'];
+        options.globIgnores = ['**/api/**', '**/v1/**', '**/cadence/**'];
+      },
     },
 
     // Full list of options: https://v2.quasar.dev/quasar-cli-vite/developing-capacitor-apps/configuring-capacitor

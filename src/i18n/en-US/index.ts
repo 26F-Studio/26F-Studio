@@ -1,14 +1,18 @@
+import account from './account';
+
 export default {
+  account,
   layouts: {
     drawers: {
       LeftMainDrawer: {
-        navigations: { home: 'Home' },
+        navigations: { home: 'Home', account: 'Account', cloud: 'Techmino cloud' },
       },
     },
     headers: {
       MainHeader: {
         labels: {
           toggleDarkMode: 'Toggle Dark Mode',
+          account: 'Account',
         },
         navigationGroups: {
           games: {

@@ -33,4 +33,4 @@ export const useSettingsStore = defineStore('settings', () => {
   };
 
   return { darkMode, darkModeColorAndIcon, applyDarkMode, toggleDarkMode };
-});
+}, { persist: { paths: ['darkMode'] } });

@@ -1,24 +1,20 @@
 import { boot } from 'quasar/wrappers';
-import axios, { AxiosInstance } from 'axios';
+import axios from 'axios';
+import type { AxiosInstance } from 'axios';
+import { tesseraBase } from 'utils/service-origins';
 
 declare module '@vue/runtime-core' {
-  // noinspection JSUnusedGlobalSymbols
   interface ComponentCustomProperties {
     $axios: AxiosInstance;
     $api: AxiosInstance;
   }
 }
 
-const githubApi = axios.create({ baseURL: 'https://api.github.com' });
-const studio26fApi = axios.create({
-  baseURL: 'https://www.studio26f.org:8443/studio26f/api/v1',
-});
+const accountApi = axios.create({ baseURL: tesseraBase, withCredentials: true, timeout: 15000 });
 
-// noinspection JSUnusedGlobalSymbols
 export default boot(({ app }) => {
   app.config.globalProperties.$axios = axios;
-  app.config.globalProperties.$githubApi = githubApi;
-  app.config.globalProperties.$studio26fApi = studio26fApi;
+  app.config.globalProperties.$api = accountApi;
 });
 
-export { githubApi, studio26fApi };
+export { accountApi };

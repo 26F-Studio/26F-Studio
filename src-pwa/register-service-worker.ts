@@ -1,41 +1,16 @@
 import { register } from 'register-service-worker';
-
-// The ready(), registered(), cached(), updatefound() and updated()
-// events passes a ServiceWorkerRegistration instance in their arguments.
-// ServiceWorkerRegistration: https://developer.mozilla.org/en-US/docs/Web/API/ServiceWorkerRegistration
+import { offerWebsiteUpdate } from '../src/utils/pwa-update';
 
 register(process.env.SERVICE_WORKER_FILE, {
-  // The registrationOptions object will be passed as the second argument
-  // to ServiceWorkerContainer.register()
-  // https://developer.mozilla.org/en-US/docs/Web/API/ServiceWorkerContainer/register#Parameter
-
-  // registrationOptions: { scope: './' },
-
-  ready(/* registration */) {
-    // console.log('Service worker is active.')
+  registered(registration) {
+    if (!registration) return;
+    if (registration.waiting) offerWebsiteUpdate(registration);
+    void registration.update().catch(() => undefined);
+    // Browser update checks are throttled; explicitly check on return to the app.
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') void registration.update().catch(() => undefined);
+    });
   },
-
-  registered(/* registration */) {
-    // console.log('Service worker has been registered.')
-  },
-
-  cached(/* registration */) {
-    // console.log('Content has been cached for offline use.')
-  },
-
-  updatefound(/* registration */) {
-    // console.log('New content is downloading.')
-  },
-
-  updated(/* registration */) {
-    // console.log('New content is available; please refresh.')
-  },
-
-  offline() {
-    // console.log('No internet connection found. App is running in offline mode.')
-  },
-
-  error(/* err */) {
-    // console.error('Error during service worker registration:', err)
-  },
+  updated(registration) { if (registration) offerWebsiteUpdate(registration); },
+  error(error) { console.error('Website service-worker registration failed:', error); },
 });

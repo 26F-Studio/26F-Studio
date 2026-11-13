@@ -23,6 +23,7 @@
     "./node_modules",
     "./src-capacitor",
     "./src-cordova",
+    "./src-pwa/custom-service-worker.ts",
     "./quasar.config.*.temporary.compiled*"
   ]
 }

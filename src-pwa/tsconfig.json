@@ -1,7 +1,10 @@
 {
   "extends": "../tsconfig.json",
   "compilerOptions": {
-    "lib": ["WebWorker", "ESNext"]
+    "lib": ["WebWorker", "ESNext"],
+    "types": ["node"],
+    "skipLibCheck": true
   },
-  "include": ["*.ts", "*.d.ts"]
+  "include": ["custom-service-worker.ts", "pwa-env.d.ts"],
+  "exclude": []
 }

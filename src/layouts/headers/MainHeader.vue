@@ -79,6 +79,7 @@ const navigationGroups: NavigationGroup[] = [
         :label="navigation.label"
         :items="navigation.items"
       />
+      <q-btn flat icon="person" to="/account" :aria-label="i18n('labels.account')" stretch />
       <q-btn flat icon="search" stretch />
       <q-btn
         flat

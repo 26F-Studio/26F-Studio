@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { useQuasar } from 'quasar';
 import { ref } from 'vue';
+import { useRoute } from 'vue-router';
+const route = useRoute();
 
 import { bus } from 'boot/bus';
 
@@ -33,7 +35,7 @@ bus.on('drawer', (action, position) => {
       name="leftDrawer"
     />
     <q-page-container style="height: 100vh">
-      <router-view />
+      <router-view :key="route.path" />
     </q-page-container>
     <router-view
       :mobile="screen.lt.md"

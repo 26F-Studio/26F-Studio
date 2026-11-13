@@ -21,8 +21,10 @@ const navigations: Navigation[] = [
     label: 'home',
     icon: 'home',
     available: true,
-    route: 'home',
+    route: '/home',
   },
+  { label: 'account', icon: 'person', available: true, route: '/account' },
+  { label: 'cloud', icon: 'cloud', available: true, route: '/account/cloud' },
 ];
 </script>
 
@@ -39,7 +41,7 @@ const navigations: Navigation[] = [
     @hide="bus.emit('drawer', 'close', 'left')"
   >
     <q-list separator>
-      <template v-for="navigation in navigations" :key="navigation">
+      <template v-for="navigation in navigations" :key="navigation.route">
         <q-item
           :clickable="navigation.available"
           :v-ripple="navigation.available"

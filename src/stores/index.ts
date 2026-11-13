@@ -27,7 +27,7 @@ export default store((/* { ssrContext } */) => {
   const pinia = createPinia();
   pinia.use(
     createPersistedState({
-      auto: true,
+      auto: false,
       key: (id) => `26F-Studio.26F-Studio.${id}`,
     }),
   );
