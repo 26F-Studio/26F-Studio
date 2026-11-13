@@ -1,43 +1,55 @@
-# 26F Studio (26f-studio)
+# 26F Studio
 
-The official website of 26F Studio
+The official website of 26F Studio. This repository contains the current Vue and Quasar implementation, packaged as a progressive web app (PWA).
 
-## Install the dependencies
+## Current status and features
 
-```bash
-yarn
-# or
-npm install
-```
+The application is under active development at version `0.0.1`. The checked-in code includes routed pages and layouts, reusable Vue components, Pinia stores with persisted state, internationalization, HTTP integration, and a custom service worker. The package currently defines a placeholder test command rather than an automated test suite.
 
-### Start the app in development mode (hot-code reloading, error reporting, etc.)
+## Architecture
 
-```bash
-quasar dev
-```
+- `src/pages/`, `src/layouts/`, and `src/components/` contain the user interface.
+- `src/router/` defines client-side navigation.
+- `src/stores/` contains Pinia state; `src/i18n/` contains localization resources.
+- `src/boot/` and `src/utils/` hold application setup and shared helpers.
+- `src-pwa/` contains the manifest, service-worker registration, and custom service worker.
+- `quasar.config.ts` is the central Quasar/Vite build configuration.
 
-### Lint the files
+## Technology stack
 
-```bash
-yarn lint
-# or
-npm run lint
-```
+TypeScript, Vue 3, Quasar 2, Vite, Pinia, Vue Router, Vue I18n, Axios, and Workbox. The repository is pinned to pnpm 9, while `package.json` also declares compatible Node.js and npm/yarn versions.
 
-### Format the files
+## Install dependencies
 
 ```bash
-yarn format
-# or
-npm run format
+pnpm install
 ```
 
-### Build the app for production
+## Development and build
 
 ```bash
-quasar build
+pnpm dev
+pnpm build
 ```
 
-### Customize the configuration
+The scripts run Quasar in PWA mode. Additional repository scripts are:
 
-See [Configuring quasar.config.js](https://v2.quasar.dev/quasar-cli-vite/quasar-config-js).
+```bash
+pnpm lint
+pnpm format
+pnpm test
+```
+
+`pnpm test` currently reports that no tests are specified and exits successfully; it does not execute application tests. No build, lint, formatter, or test command was run as part of this documentation update.
+
+## Configuration
+
+See [`quasar.config.ts`](./quasar.config.ts) and the [Quasar configuration documentation](https://v2.quasar.dev/quasar-cli-vite/quasar-config-js).
+
+## Contributing
+
+Keep changes within the existing Vue/Quasar architecture, update localization resources when user-visible text changes, and verify the affected PWA behavior. Do not treat the placeholder test script as functional coverage. Run the relevant scripts locally before proposing a change.
+
+## Attribution
+
+The package metadata credits ParticleG as the author.

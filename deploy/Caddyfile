@@ -1,0 +1,28 @@
+# Static account-website PWA (Quasar production build).
+#
+# This container serves plain HTTP on 8080 inside the deployment network; the
+# edge proxy owns TLS and routes /api/auth/*, /v1/*, /health/* and /play/* before
+# any request reaches the website. Account and consent responses therefore never
+# come from the app-shell fallback, and no API response is cached here.
+:8080 {
+	root * /srv/pwa
+	encode zstd gzip
+	header {
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+	}
+
+	# The app shell and the service worker must not be reused from a cache after
+	# a deploy, or a user could keep the previous authorization flow.
+	header /index.html Cache-Control "no-store"
+	header /sw.js Cache-Control "no-store"
+	header /service-worker.js Cache-Control "no-store"
+	header /manifest.json Cache-Control "no-cache"
+
+	# Quasar writes content-hashed bundles under assets/ and static icons.
+	@hashed path /assets/* /icons/*
+	header @hashed Cache-Control "public, max-age=31536000, immutable"
+
+	try_files {path} /index.html
+	file_server
+}
