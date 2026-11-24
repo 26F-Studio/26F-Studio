@@ -15,6 +15,12 @@ pnpm run build
 
 `typecheck` checks the Vue/DOM application and the separately typed WebWorker. Production output is `dist/pwa`. The observed local build used Vite 5.4.21, TypeScript 5.9.3 and vue-tsc 3.1.8. Node 26 emitted the checkout's existing engine-range warning; it is not a claim that every listed Node version was exercised.
 
+The production bundle uses runtime-only Vue I18n. Keep parameterized messages
+in the locale's message modules (such as `src/i18n/en-US/account.ts`), not its
+`index.ts` aggregator. The build plugin precompiles those modules so quota
+counts, provider errors and retry countdowns interpolate without a browser
+message compiler.
+
 For local HTTP development only:
 
 ```sh
