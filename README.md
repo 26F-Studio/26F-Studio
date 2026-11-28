@@ -6,6 +6,12 @@ The official website of 26F Studio. This repository contains the current Vue and
 
 The application is under active development at version `0.0.1`. The checked-in code includes routed pages and layouts, reusable Vue components, Pinia stores with persisted state, internationalization, HTTP integration, and a custom service worker. The package currently defines a placeholder test command rather than an automated test suite.
 
+## Website design: Field Manual
+
+Open the [interactive design proof](./design/index.html) directly in a browser; it includes its fonts and works offline. Use the page and size selectors to compare the desktop and mobile layouts. Sign-in opens the official website; the proof does not collect credentials.
+
+Import the [editable Figma file](./design/26F-Field-Manual.fig) from Figma's file browser. Start with **01 / Desktop** or **02 / Mobile**; **03 / Typecase** holds the logo masters, colour palette, type specimens, and action and input variants. This is a design proposal, separate from the deployed PWA.
+
 ## Architecture
 
 - `src/pages/`, `src/layouts/`, and `src/components/` contain the user interface.
