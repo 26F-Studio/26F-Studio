@@ -14,6 +14,8 @@ const route = useRoute();
 // Routes are generated from the catalog, so the lookup cannot miss.
 const game = games.find(item => item.id === props.gameId)!;
 const options = downloadOptions(game);
+// The hero offers only the build for this device; iOS has none.
+const primary = options.find(option => option.recommended);
 const release = ref<LatestRelease | null>(null);
 const released = computed(() => {
   const date = release.value ? new Date(release.value.publishedAt) : null;
@@ -75,8 +77,8 @@ onMounted(async () => {
           </div>
           <div class="row q-gutter-md q-mt-xs">
             <q-btn v-if="game.webPlay" class="f-btn f-btn--white" unelevated no-caps icon="mdi-play" :href="game.webPlay" :label="t('site.games.playInBrowser')" />
-            <q-btn v-if="options.length" class="f-btn" :class="{ 'f-btn--white': !game.webPlay }" :outline="!!game.webPlay" :color="game.webPlay ? 'white' : undefined" unelevated no-caps icon="download" :href="options[0].url" target="_blank" rel="noopener noreferrer">
-              <span class="q-ml-sm">{{ t('site.games.download') }} · {{ t(`site.platforms.${options[0].platform}`) }}</span>
+            <q-btn v-if="primary" class="f-btn" :class="{ 'f-btn--white': !game.webPlay }" :outline="!!game.webPlay" :color="game.webPlay ? 'white' : undefined" unelevated no-caps icon="download" :href="primary.url" target="_blank" rel="noopener noreferrer">
+              <span class="q-ml-sm">{{ t('site.games.download') }} · {{ t(`site.platforms.${primary.platform}`) }}</span>
             </q-btn>
             <q-btn class="f-btn" outline no-caps color="white" icon="south" :label="t('site.home.otherPlatforms')" @click="showDownloads" />
           </div>

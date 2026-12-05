@@ -47,6 +47,7 @@ export const navigation: readonly NavGroup[] = [
       { key: 'cloud', icon: 'mdi-cloud-sync', to: '/account/cloud' },
       { key: 'playTechmino', icon: 'mdi-play-circle', href: '/play/techmino/' },
       { key: 'playGalaxy', icon: 'mdi-play-circle-outline', href: '/play/techmino-galaxy/' },
+      { key: 'playQuatrack', icon: 'mdi-music-circle', href: '/play/quatrack/' },
     ],
   },
   {

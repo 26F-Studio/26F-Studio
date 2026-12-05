@@ -34,6 +34,7 @@ export default {
         cloud: { label: 'Techmino 云存档', description: '上传、下载和恢复你的存档版本。' },
         playTechmino: { label: '游玩 Techmino', description: '直接在浏览器中运行网页版，无需安装。' },
         playGalaxy: { label: '游玩 Techmino Galaxy', description: '直接在浏览器中运行网页版，无需安装。' },
+        playQuatrack: { label: '游玩 Quatrack', description: '直接在浏览器中运行网页版，无需安装。' },
       },
     },
     about: {

@@ -34,6 +34,7 @@ export default {
         cloud: { label: 'Techmino cloud saves', description: 'Upload, download and restore your save versions.' },
         playTechmino: { label: 'Play Techmino', description: 'Run the Web build in this browser, no install.' },
         playGalaxy: { label: 'Play Techmino Galaxy', description: 'Run the Web build in this browser, no install.' },
+        playQuatrack: { label: 'Play Quatrack', description: 'Run the Web build in this browser, no install.' },
       },
     },
     about: {

@@ -70,6 +70,7 @@ export const games: readonly Game[] = [
     repo: 'Quatrack',
     icon: quatrackIcon,
     packaged: true,
+    webPlay: '/play/quatrack/',
     media: [
       { kind: 'video', src: '/media/games/quatrack/rainbow.webm', poster: '/media/games/quatrack/rainbow.webp', caption: 'quatrackRainbow' },
       { kind: 'image', src: '/media/games/quatrack/logo.webp', caption: 'quatrackLogo' },
