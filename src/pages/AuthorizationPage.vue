@@ -5,11 +5,15 @@ import { useI18n } from 'vue-i18n';
 import { accountApi } from 'boot/axios';
 import { useAccountStore } from 'stores/account';
 import { useAccountFeedback } from 'utils/account-feedback';
+import AccountShell from 'components/AccountShell.vue';
+import FeedbackBanners from 'components/FeedbackBanners.vue';
+import LogoText from 'components/LogoText.vue';
+import { games } from 'constants/games';
 
 interface AuthorizationRequest { requestId: string; product: { id: string; name: string; capabilities: string[] }; deviceLabel: string; redirectUri: string; status: string; expiresAt: string }
 const route = useRoute();
 const account = useAccountStore();
-const { t } = useI18n();
+const { t, locale } = useI18n();
 const { busy, error, run } = useAccountFeedback();
 const request = ref<AuthorizationRequest | null>(null);
 const now = ref(Date.now());
@@ -45,21 +49,105 @@ onMounted(async () => {
 });
 watch(() => route.params.requestId, () => { request.value = null; returnUri.value = ''; void load(); });
 onUnmounted(() => { clearInterval(timer); clearInterval(poll); });
+
+const productIcon = computed(() => games.find(game => game.id === request.value?.product.id)?.icon);
+const title = computed(() => request.value ? t('site.authorize.title', { product: request.value.product.name }) : t('site.authorize.titlePending'));
 </script>
 
 <template>
-  <q-page padding class="flex flex-center"><q-card flat bordered class="q-pa-lg full-width" style="max-width: 38rem">
-    <h1 class="text-h5 q-mt-none">{{ t('account.authorize') }}</h1>
-    <q-banner v-if="error" class="bg-negative text-white q-mb-md" role="alert">{{ error }}</q-banner>
-    <q-linear-progress v-if="busy" indeterminate />
-    <q-btn v-if="!account.profile && !busy" color="primary" :label="t('account.authorizationLogin')" :to="{ path: '/account/sign-in', query: { next: route.fullPath } }" />
-    <template v-if="request">
-      <p>{{ t('account.authorizationNotice') }}</p><h2 class="text-h6">{{ request.product.name }}</h2>
-      <q-list><q-item><q-item-section><q-item-label>{{ t('account.device') }}</q-item-label><q-item-label caption>{{ request.deviceLabel }}</q-item-label></q-item-section></q-item><q-item><q-item-section><q-item-label>{{ t('account.capabilities') }}</q-item-label><q-item-label caption>{{ request.product.capabilities.join(', ') }}</q-item-label></q-item-section></q-item><q-item><q-item-section><q-item-label>{{ t('account.callback') }}</q-item-label><q-item-label caption class="text-break">{{ request.redirectUri }}</q-item-label></q-item-section></q-item><q-item><q-item-section><q-item-label>{{ t('account.expires') }}</q-item-label><q-item-label caption>{{ new Date(request.expiresAt).toLocaleString() }}</q-item-label></q-item-section></q-item></q-list>
-      <q-banner class="q-my-md" role="status">{{ t(`account.${status || 'authorizationMissing'}`) }}</q-banner>
-      <div v-if="status === 'pending'" class="row q-gutter-md"><q-btn color="primary" :label="t('account.approve')" :loading="busy" @click="decide(true)" /><q-btn outline color="negative" :label="t('account.deny')" :disable="busy" @click="decide(false)" /></div>
-      <q-btn v-if="returnUri" :href="returnUri" :label="t('account.returnProduct')" color="primary" />
-    </template>
-    <q-btn v-else-if="account.profile && !busy" outline :label="t('account.retry')" @click="load" />
-  </q-card></q-page>
+  <AccountShell :title="title">
+    <div class="consent">
+      <FeedbackBanners :error="error" :busy="busy" />
+      <q-btn v-if="!account.profile && !busy" class="f-btn self-center" color="primary" unelevated no-caps :label="t('account.authorizationLogin')" :to="{ path: '/account/sign-in', query: { next: route.fullPath } }" />
+      <template v-if="request">
+        <div class="consent__pair" aria-hidden="true">
+          <span class="consent__app">
+            <img v-if="productIcon" :src="productIcon" alt="" />
+            <q-icon v-else name="mdi-controller" size="40px" />
+          </span>
+          <q-icon name="sync_alt" size="56px" class="f-muted" />
+          <span class="consent__app consent__app--studio"><LogoText :rem="3" /></span>
+        </div>
+        <p class="f-text text-center q-ma-none">
+          {{ t('site.authorize.question', { product: request.product.name }) }}<br />
+          {{ t('site.authorize.consequence', { product: request.product.name }) }}
+        </p>
+        <dl class="consent__details">
+          <dt>{{ t('account.capabilities') }}</dt>
+          <dd>{{ request.product.capabilities.join(', ') }}</dd>
+          <dt>{{ t('account.device') }}</dt>
+          <dd>{{ request.deviceLabel }}</dd>
+          <dt>{{ t('account.callback') }}</dt>
+          <dd class="text-break">{{ request.redirectUri }}</dd>
+          <dt>{{ t('account.expires') }}</dt>
+          <dd>{{ new Date(request.expiresAt).toLocaleString(locale) }}</dd>
+        </dl>
+        <p class="f-small f-muted text-center q-ma-none">{{ t('account.authorizationNotice') }}</p>
+        <q-banner class="f-banner f-banner--note text-center" role="status">{{ t(`account.${status || 'authorizationMissing'}`) }}</q-banner>
+        <div v-if="status === 'pending'" class="row justify-center q-gutter-lg">
+          <q-btn class="f-btn f-btn--zinc" unelevated no-caps :label="t('account.deny')" :disable="busy" @click="decide(false)" />
+          <q-btn class="f-btn" color="primary" unelevated no-caps :label="t('account.approve')" :loading="busy" @click="decide(true)" />
+        </div>
+        <q-btn v-if="returnUri" class="f-btn self-center" color="primary" unelevated no-caps :href="returnUri" :label="t('account.returnProduct')" />
+      </template>
+      <q-btn v-else-if="account.profile && !busy" class="f-btn f-btn--zinc self-center" unelevated no-caps :label="t('account.retry')" @click="load" />
+    </div>
+  </AccountShell>
 </template>
+
+<style scoped lang="scss">
+.consent {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 22px;
+  max-width: 34rem;
+  min-height: 100%;
+  margin: 0 auto;
+
+  &__pair {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 28px;
+  }
+
+  &__app {
+    display: grid;
+    place-items: center;
+    width: 76px;
+    height: 76px;
+    overflow: hidden;
+    border-radius: 22%;
+    background: #fff;
+    box-shadow: 0 18px 50px rgba(18, 20, 34, 0.25);
+
+    img {
+      width: 100%;
+    }
+
+    &--studio {
+      color: var(--f-blue);
+    }
+  }
+
+  &__details {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 8px 18px;
+    margin: 0;
+    padding: 18px 22px;
+    border-radius: 20px;
+    background: var(--f-tint);
+    font-size: 1rem;
+
+    dt {
+      font-weight: 900;
+    }
+
+    dd {
+      margin: 0;
+    }
+  }
+}
+</style>

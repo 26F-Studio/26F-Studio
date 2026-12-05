@@ -1,36 +1,23 @@
 import { defineStore } from 'pinia';
-import { AddressbarColor, colors, Dark } from 'quasar';
-import { computed, ref, Ref } from 'vue';
+import type { Dark } from 'quasar';
+import { ref } from 'vue';
 
-const { getPaletteColor } = colors;
-const darkModes: Dark['mode'][] = [false, 'auto', true] as const;
+export type Locale = 'en-US' | 'zh-CN';
+
+/** Labels are in their own language so every visitor can find theirs. */
+export const locales: readonly { value: Locale; label: string }[] = [
+  { value: 'en-US', label: 'English' },
+  { value: 'zh-CN', label: '简体中文' },
+];
+
+export const themeModes = [
+  { key: 'light', value: false, icon: 'light_mode' },
+  { key: 'auto', value: 'auto', icon: 'brightness_auto' },
+  { key: 'dark', value: true, icon: 'dark_mode' },
+] as const satisfies readonly { key: string; value: Dark['mode']; icon: string }[];
 
 export const useSettingsStore = defineStore('settings', () => {
-  const darkMode: Ref<Dark['mode']> = ref(Dark.mode);
-
-  const darkModeColorAndIcon = computed(() => {
-    switch (darkMode.value) {
-      case false:
-        return { color: 'orange', icon: 'light_mode' };
-      case 'auto':
-        return { color: 'teal', icon: 'hdr_auto' };
-      default:
-        return { color: 'yellow', icon: 'dark_mode' };
-    }
-  });
-
-  const applyDarkMode = () => {
-    Dark.set(darkMode.value);
-    AddressbarColor.set(
-      Dark.isActive ? getPaletteColor('grey-10') : getPaletteColor('grey-2'),
-    );
-  };
-
-  const toggleDarkMode = () => {
-    const index = darkModes.indexOf(darkMode.value);
-    darkMode.value = darkModes[(index + 1) % darkModes.length];
-    applyDarkMode();
-  };
-
-  return { darkMode, darkModeColorAndIcon, applyDarkMode, toggleDarkMode };
-}, { persist: { paths: ['darkMode'] } });
+  const darkMode = ref<Dark['mode']>('auto');
+  const locale = ref<Locale>(/^zh\b/i.test(navigator.language) ? 'zh-CN' : 'en-US');
+  return { darkMode, locale };
+}, { persist: { paths: ['darkMode', 'locale'] } });

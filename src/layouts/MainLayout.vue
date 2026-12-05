@@ -1,47 +1,35 @@
 <script setup lang="ts">
 import { useQuasar } from 'quasar';
-import { ref } from 'vue';
+import { onMounted, ref } from 'vue';
 import { useRoute } from 'vue-router';
-const route = useRoute();
 
 import { bus } from 'boot/bus';
+import { useAccountStore } from 'stores/account';
 
+const route = useRoute();
 const { screen } = useQuasar();
+const account = useAccountStore();
 const leftDrawerOpen = ref(false);
-const rightDrawerOpen = ref(false);
 
 bus.on('drawer', (action, position) => {
-  const targetDrawer = position === 'left' ? leftDrawerOpen : rightDrawerOpen;
-  switch (action) {
-    case 'open':
-      targetDrawer.value = true;
-      break;
-    case 'close':
-      targetDrawer.value = false;
-      break;
-    case 'toggle':
-      targetDrawer.value = !targetDrawer.value;
-      break;
-  }
+  if (position !== 'left') return;
+  leftDrawerOpen.value = action === 'toggle' ? !leftDrawerOpen.value : action === 'open';
+});
+
+// The header shows the signed-in identity on every page. Being signed out or
+// offline is an ordinary outcome here; account pages report their own errors.
+onMounted(() => {
+  if (!account.profile && !account.loading) void account.load().catch(() => undefined);
 });
 </script>
 
 <template>
-  <q-layout view="hHh LpR lFf">
+  <q-layout view="hHh lpR fff" class="site">
     <router-view :mobile="screen.lt.md" name="header" />
-    <router-view
-      :mobile="screen.lt.md"
-      :model-value="leftDrawerOpen"
-      name="leftDrawer"
-    />
-    <q-page-container style="height: 100vh">
+    <router-view :model-value="leftDrawerOpen && screen.lt.md" name="leftDrawer" />
+    <q-page-container class="site-main">
       <router-view :key="route.path" />
+      <router-view name="footer" />
     </q-page-container>
-    <router-view
-      :mobile="screen.lt.md"
-      :model-value="rightDrawerOpen"
-      name="rightDrawer"
-    />
-    <router-view :mobile="screen.lt.md" name="footer" />
   </q-layout>
 </template>

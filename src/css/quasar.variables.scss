@@ -8,18 +8,17 @@
 // Your own variables (that are declared here) and Quasar's own
 // ones will be available out of the box in your .vue/.scss/.sass files
 
-// It's highly recommended to change the default colors
-// to match your app's branding.
-// Tip: Use the "Theme Builder" on Quasar's documentation website.
-
+// Palette from the Figma "Webpage" file.
 $primary: #3b82f6;
-$secondary: #a855f7;
-$accent: #9c27b0;
+$secondary: #8d39e0;
+$accent: #a855f7;
 
-$dark: #1d1d1d;
+$dark: #27272a;
 $dark-page: #18181b;
 
-$positive: #0ef0a2;
-$negative: #f04118;
-$info: #00c2f0;
+$positive: #16a34a;
+$negative: #ef4444;
+$info: #60a5fa;
 $warning: #f0b018;
+
+$typography-font-family: 'redhat-display', 'resource-han-rounded', sans-serif;

@@ -4,12 +4,14 @@ import { useI18n } from 'vue-i18n';
 import { useQuasar } from 'quasar';
 import { useProductStore } from 'stores/product';
 import { useAccountFeedback } from 'utils/account-feedback';
+import AccountShell from 'components/AccountShell.vue';
+import FeedbackBanners from 'components/FeedbackBanners.vue';
 
 interface CloudVersion { id: string; revision: number; createdAt: string; bytes: number }
 interface CloudPayload extends CloudVersion { data: unknown }
 interface CloudState { revision: number; versions: CloudVersion[]; latest?: { id: string; revision: number; data: unknown } }
 const product = useProductStore();
-const { t } = useI18n();
+const { t, locale } = useI18n();
 const $q = useQuasar();
 const { busy, error, message, run } = useAccountFeedback();
 const cloud = ref<CloudState | null>(null);
@@ -87,18 +89,141 @@ async function restore(version: CloudVersion) {
 </script>
 
 <template>
-  <q-page padding class="q-mx-auto" style="max-width: 64rem">
-    <h1 class="text-h4">{{ t('account.cloud') }}</h1><p>{{ t('account.cloudNotice') }}</p>
-    <q-banner v-if="error" role="alert" class="bg-negative text-white q-mb-md">{{ error }}</q-banner>
-    <q-banner v-if="message" role="status" class="bg-positive text-white q-mb-md">{{ message }}</q-banner>
-    <q-linear-progress v-if="busy" indeterminate class="q-mb-md" />
-    <div v-if="!cloud" class="row q-gutter-md"><q-btn color="primary" :label="t('account.cloudConnect')" :disable="busy" @click="connect(false)" /><q-btn outline :label="t('account.cloudReconnect')" :disable="busy" @click="connect(true)" /></div>
-    <div v-if="product.authorizing" class="q-my-md"><p>{{ t('account.consentRequired') }}</p><q-btn outline :label="t('account.cancel')" @click="product.cancelAuthorization().catch(() => undefined)" /></div>
-    <template v-if="cloud">
-      <q-card bordered flat class="q-mb-lg"><q-card-section><p>{{ t('account.cloudOwner') }}: {{ identity?.name || product.session?.user.name }} ({{ identity?.subject }})</p><p>{{ t('account.cloudRevision') }}: {{ cloud.revision }}</p><div class="row q-gutter-sm"><q-btn outline :label="t('account.refresh')" :disable="busy" @click="refresh" /><q-btn outline color="negative" :label="t('account.cloudDisconnect')" :disable="busy" @click="disconnect" /></div></q-card-section></q-card>
-      <q-banner v-if="conflict" role="alert" class="bg-warning text-black q-mb-lg"><p>{{ t('account.cloudConflict') }}</p><div class="row q-gutter-sm"><q-btn outline :label="t('account.cloudReplace')" :disable="busy" @click="retryPending" /><q-btn flat :label="t('account.cloudDiscard')" :disable="busy" @click="discard" /></div></q-banner>
-      <q-card bordered flat class="q-mb-lg"><q-card-section><q-form class="q-gutter-md" @submit="upload"><q-file v-model="file" accept=".json,application/json" :max-file-size="1048576" :label="t('account.cloudUpload')" :disable="busy || conflict" outlined /><q-btn type="submit" color="primary" :label="t('account.cloudUploadAction')" :loading="busy" :disable="!file || conflict" /></q-form></q-card-section></q-card>
-      <q-card bordered flat><q-card-section><h2 class="text-h6 q-mt-none">{{ t('account.cloudVersions') }}</h2><p>{{ t('account.cloudRestoreNotice') }}</p><p v-if="!cloud.versions.length">{{ t('account.cloudEmpty') }}</p><q-list separator><q-item v-for="version in cloud.versions" :key="version.id"><q-item-section><q-item-label>{{ t('account.cloudRevision') }} {{ version.revision }}</q-item-label><q-item-label caption>{{ new Date(version.createdAt).toLocaleString() }} · {{ version.bytes.toLocaleString() }} B</q-item-label></q-item-section><q-item-section side><div class="row q-gutter-sm"><q-btn flat icon="download" :label="t('account.cloudDownload')" :disable="busy" @click="downloadVersion(version)" /><q-btn flat :label="t('account.cloudRestore')" :disable="busy || conflict || version.revision === cloud.revision" @click="restore(version)" /></div></q-item-section></q-item></q-list></q-card-section></q-card>
+  <AccountShell :title="t('account.cloud')">
+    <template v-if="cloud" #actions>
+      <q-btn flat round icon="refresh" :disable="busy" :aria-label="t('account.refresh')" @click="refresh"><q-tooltip>{{ t('account.refresh') }}</q-tooltip></q-btn>
     </template>
-  </q-page>
+
+    <div class="cloud">
+      <p class="f-text q-ma-none">{{ t('account.cloudNotice') }}</p>
+      <FeedbackBanners :error="error" :message="message" :busy="busy" />
+      <div v-if="!cloud" class="row q-gutter-md">
+        <q-btn class="f-btn" color="primary" unelevated no-caps icon="mdi-cloud-lock" :label="t('account.cloudConnect')" :disable="busy" @click="connect(false)" />
+        <q-btn class="f-btn f-btn--zinc" unelevated no-caps :label="t('account.cloudReconnect')" :disable="busy" @click="connect(true)" />
+      </div>
+      <q-banner v-if="product.authorizing" class="f-banner f-banner--note" role="status">
+        {{ t('account.consentRequired') }}
+        <template #action><q-btn flat no-caps color="primary" :label="t('account.cancel')" @click="product.cancelAuthorization().catch(() => undefined)" /></template>
+      </q-banner>
+      <template v-if="cloud">
+        <q-banner v-if="conflict" role="alert" class="f-banner bg-warning text-black">
+          {{ t('account.cloudConflict') }}
+          <template #action>
+            <q-btn flat no-caps :label="t('account.cloudReplace')" :disable="busy" @click="retryPending" />
+            <q-btn flat no-caps :label="t('account.cloudDiscard')" :disable="busy" @click="discard" />
+          </template>
+        </q-banner>
+        <q-form class="cloud__upload" @submit="upload">
+          <q-file v-model="file" class="col" accept=".json,application/json" :max-file-size="1048576" :label="t('account.cloudUpload')" :disable="busy || conflict" outlined rounded>
+            <template #prepend><q-icon name="mdi-code-json" /></template>
+          </q-file>
+          <q-btn class="f-btn" type="submit" color="primary" unelevated no-caps icon="cloud_upload" :label="t('account.cloudUploadAction')" :loading="busy" :disable="!file || conflict" />
+        </q-form>
+        <q-separator />
+        <h2 class="f-title">{{ t('account.cloudVersions') }}</h2>
+        <p class="f-small f-muted q-ma-none">{{ t('account.cloudRestoreNotice') }}</p>
+        <p v-if="!cloud.versions.length" class="f-text q-ma-none">{{ t('account.cloudEmpty') }}</p>
+        <div v-for="version in cloud.versions" :key="version.id" class="cloud__row">
+          <span class="cloud__revision f-h4" :class="{ 'cloud__revision--current': version.revision === cloud.revision }">{{ version.revision }}</span>
+          <div class="cloud__row-body">
+            <div class="f-small text-weight-bold">{{ t('site.cloud.revision', { revision: version.revision }) }}</div>
+            <div class="f-small f-muted">{{ new Date(version.createdAt).toLocaleString(locale) }} · {{ version.bytes.toLocaleString(locale) }} B</div>
+          </div>
+          <q-btn flat round color="primary" icon="download" :aria-label="t('account.cloudDownload')" :disable="busy" @click="downloadVersion(version)"><q-tooltip>{{ t('account.cloudDownload') }}</q-tooltip></q-btn>
+          <q-btn class="f-btn f-btn--sm" flat no-caps color="primary" icon="restore" :label="t('account.cloudRestore')" :disable="busy || conflict || version.revision === cloud.revision" @click="restore(version)" />
+        </div>
+      </template>
+    </div>
+
+    <template v-if="cloud" #aside>
+      <div class="f-card f-card--sky cloud__stat cloud__stat--grow">
+        <q-icon class="f-card__art cloud__art" name="mdi-cloud-check" />
+        <span class="cloud__number">{{ cloud.revision }}</span>
+        <span class="f-h4">{{ t('account.cloudRevision') }}</span>
+      </div>
+      <div class="f-card f-card--purple cloud__stat">
+        <span class="f-strong">{{ t('account.cloudOwner') }}</span>
+        <span class="f-h4 text-break">{{ identity?.name || product.session?.user.name }}</span>
+        <span class="f-small text-break">{{ identity?.subject }}</span>
+        <q-btn class="f-btn f-btn--sm f-btn--white self-start q-mt-md" unelevated no-caps icon="logout" :label="t('account.cloudDisconnect')" :disable="busy" @click="disconnect" />
+      </div>
+      <router-link to="/account" class="f-card f-card--blue-soft f-card--link cloud__back">
+        <span class="f-card__label f-h4">{{ t('account.back') }} <q-icon name="r_arrow_outward" class="f-arrow" /></span>
+      </router-link>
+    </template>
+  </AccountShell>
 </template>
+
+<style scoped lang="scss">
+.cloud {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+
+  &__upload {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+  }
+
+  &__row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 14px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--f-line);
+  }
+
+  &__row-body {
+    flex: 1;
+    min-width: 10rem;
+  }
+
+  &__revision {
+    min-width: 3.5rem;
+    padding: 6px 12px;
+    border-radius: 16px;
+    background: var(--f-tint);
+    text-align: center;
+
+    &--current {
+      background: var(--f-blue);
+      color: #fff;
+    }
+  }
+
+  &__stat {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 4px;
+    min-height: 180px;
+    padding: 24px;
+
+    &--grow {
+      flex: 1;
+      min-height: 260px;
+    }
+  }
+
+  &__number {
+    font-size: clamp(4rem, 9vw, 8rem);
+    font-weight: 900;
+    line-height: 1;
+  }
+
+  &__art {
+    right: -30px;
+    top: -30px;
+    font-size: 280px;
+    color: #fff;
+    opacity: 0.55;
+  }
+
+  &__back {
+    min-height: 100px;
+  }
+}
+</style>

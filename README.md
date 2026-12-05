@@ -4,7 +4,13 @@ The official website of 26F Studio. This repository contains the current Vue and
 
 ## Current status and features
 
-The application is under active development at version `0.0.1`. The checked-in code includes routed pages and layouts, reusable Vue components, Pinia stores with persisted state, internationalization, HTTP integration, and a custom service worker. The package currently defines a placeholder test command rather than an automated test suite.
+The application is under active development at version `0.0.1`. It ships the studio home page, the game catalogue with per-platform downloads, the resource, utility, about and brand pages, and the 26F account, authorization and Techmino cloud-save flows described in [`ONLINE.md`](./ONLINE.md). The package currently defines a placeholder test command rather than an automated test suite.
+
+## Website design: bento
+
+The implemented interface follows the "Webpage" Figma file: 30 px rounded cards in blue, purple and sky, content panels for forms, and Red Hat Display. Visitors choose a light, dark or system-following appearance and English or Simplified Chinese from the header; both choices are remembered in the browser. Each theme has its own colour recipe: light mode uses the Figma brand values (with a slightly deeper sky so tiles separate from the light page), while dark mode lowers the lightness of the card fills so large saturated blocks do not glare. Page, panel, text, line and card colours are CSS variables switched by Quasar's `body--light` / `body--dark` classes. The tokens and shared classes (`f-card`, `f-btn`, `f-field`, typography, `f-spotlight`) live in `src/css/app.scss`.
+
+Game pages show screenshots and videos listed in `src/constants/games.ts`. The files live in `public/media/games/<game>/` as WebP and WebM and are excluded from the service-worker precache, so they load only when a game page is opened. Gameplay clips and screenshots are recorded from the real games (run with LÖVE) with bots playing.
 
 ## Website design: Field Manual
 
@@ -17,6 +23,7 @@ Import the [editable Figma file](./design/26F-Field-Manual.fig) from Figma's fil
 - `src/pages/`, `src/layouts/`, and `src/components/` contain the user interface.
 - `src/router/` defines client-side navigation.
 - `src/stores/` contains Pinia state; `src/i18n/` contains localization resources.
+- `src/constants/` holds the navigation map (header, drawer, footer, section pages and site search) and the game catalogue.
 - `src/boot/` and `src/utils/` hold application setup and shared helpers.
 - `src-pwa/` contains the manifest, service-worker registration, and custom service worker.
 - `quasar.config.ts` is the central Quasar/Vite build configuration.

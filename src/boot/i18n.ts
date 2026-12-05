@@ -21,13 +21,14 @@ declare module 'vue-i18n' {
 }
 /* eslint-enable @typescript-eslint/no-empty-interface */
 
-export default boot(({ app }) => {
-  const i18n = createI18n({
-    locale: 'en-US',
-    legacy: false,
-    messages,
-  });
+// The active locale is applied from the settings store by the `settings` boot file.
+export const i18n = createI18n({
+  locale: 'en-US',
+  fallbackLocale: 'en-US',
+  legacy: false,
+  messages,
+});
 
-  // Set i18n instance on app
+export default boot(({ app }) => {
   app.use(i18n);
 });

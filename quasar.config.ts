@@ -19,7 +19,7 @@ export default configure((ctx) => {
     // app boot file (/src/boot)
     // → boot files are part of "main.js"
     // https://v2.quasar.dev/quasar-cli-vite/boot-files
-    boot: ['axios', 'bus', 'i18n', 'account-session'],
+    boot: ['axios', 'bus', 'i18n', 'settings', 'account-session'],
 
     // https://v2.quasar.dev/quasar-cli-vite/quasar-config-js#css
     css: ['app.scss'],
@@ -34,7 +34,6 @@ export default configure((ctx) => {
       // 'line-awesome',
       // 'roboto-font-latin-ext', // this or either 'roboto-font', NEVER both!
 
-      'roboto-font',
       'material-icons',
       'material-icons-round',
     ],
@@ -156,6 +155,7 @@ export default configure((ctx) => {
 
     // https://v2.quasar.dev/quasar-cli-vite/quasar-config-js#framework
     framework: {
+      // The settings boot file applies the visitor's saved choice.
       config: { dark: 'auto' },
 
       // iconSet: 'material-icons', // Quasar icon set
@@ -200,8 +200,9 @@ export default configure((ctx) => {
       // extendPWACustomSWConf (esbuildConf) {},
       // extendGenerateSWOptions (cfg) {},
       extendInjectManifestOptions(options) {
-        options.globPatterns = ['**/*.{js,css,html,png,ico,svg,woff2,ttf}'];
-        options.globIgnores = ['**/api/**', '**/v1/**', '**/cadence/**'];
+        options.globPatterns = ['**/*.{js,css,html,png,ico,svg,webp,woff2,ttf}'];
+        // Gallery screenshots and videos load on demand instead of with every install.
+        options.globIgnores = ['**/api/**', '**/v1/**', '**/cadence/**', '**/media/**'];
       },
     },
 

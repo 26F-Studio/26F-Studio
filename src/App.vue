@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { useSettingsStore } from 'stores/settings';
 import { onMounted, onUnmounted, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { updateAvailable, applyWebsiteUpdate } from 'utils/pwa-update';
@@ -16,10 +15,6 @@ onUnmounted(() => {
   window.removeEventListener('online', updateOnline);
   window.removeEventListener('offline', updateOnline);
 });
-
-const { applyDarkMode } = useSettingsStore();
-
-applyDarkMode();
 </script>
 <template>
   <router-view />
