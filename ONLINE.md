@@ -1,6 +1,6 @@
 # Account and product integration
 
-The active Vue 3/Quasar website uses Tessera for account operations and Cadence for Techmino cloud saves. It is not an OAuth/OIDC client. The existing README and unrelated work are preserved.
+The active Vue 3/Quasar website uses Tessera for account operations and Cadence for Techmino cloud saves. It is not an OAuth/OIDC client.
 
 ## Configuration and builds
 
@@ -30,6 +30,21 @@ pnpm run dev --port 17435
 ```
 
 The development listener is explicitly loopback-bound. Public native and Web game builds still require configured HTTPS origins.
+
+## Production image
+
+`Dockerfile` installs from `pnpm-lock.yaml` with pnpm 9.7.1, builds the PWA, and serves `dist/pwa` with Caddy (`deploy/Caddyfile`) on plain HTTP port 8080. The build arguments `ACCOUNT_HOST` and `GAME_HOST` (with `ACCOUNT_PORT` and `GAME_PORT`, default 443) become `TESSERA_ISSUER` and `CADENCE_ORIGIN`; `TESSERA_ORIGIN` stays empty because the website and Tessera share one origin.
+
+```sh
+docker build \
+  --build-arg ACCOUNT_HOST=studio26f.org \
+  --build-arg GAME_HOST=game.studio26f.org \
+  -t techmino-account-website:public-YYYYMMDD .
+```
+
+A plain `pnpm run build` without these variables uses the browser origin as the issuer and `/cadence` as the Cadence origin, which only the development proxy serves; do not deploy such a build. The served bundle should contain the configured game origin, for example `https://game.studio26f.org`.
+
+The image runs as the `website` service of the Tessera deployment stack. Its edge proxy owns TLS and routes `/api/auth/*`, `/v1/*`, `/health/*` and `/play/*` before a request reaches the website. The website's Caddyfile serves `index.html` and the service worker with `no-store`, and the content-hashed `assets/` and `icons/` as immutable. To release the website alone, load the new image on the host, point only the `website` service at its tag, and recreate that service with `docker compose … up -d --no-deps --no-build website`. Keep the previous tag for rollback. Visitors with an installed worker switch to the new version after the reload prompt.
 
 ## User surfaces and boundaries
 
