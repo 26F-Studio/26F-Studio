@@ -79,7 +79,12 @@ export const games: readonly Game[] = [
     icon: techminoBootcampIcon,
     packaged: false,
     releaseFiles: { windows64: 'Techmino_Bootcamp.zip' },
-    media: [],
+    media: [
+      { kind: 'image', src: '/media/games/techmino-bootcamp/std.webp', caption: 'bootcampStd' },
+      { kind: 'image', src: '/media/games/techmino-bootcamp/dig.webp', caption: 'bootcampDig' },
+      { kind: 'image', src: '/media/games/techmino-bootcamp/vs.webp', caption: 'bootcampVs' },
+      { kind: 'image', src: '/media/games/techmino-bootcamp/home.webp', caption: 'bootcampHome' },
+    ],
   },
   {
     id: 'quatrack',
