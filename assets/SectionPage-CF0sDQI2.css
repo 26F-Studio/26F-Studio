@@ -1,0 +1,1 @@
+.section-grid[data-v-5e74d67d]{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:var(--f-gap)}.section-card[data-v-5e74d67d]{display:flex;flex-direction:column;justify-content:flex-end;gap:8px;min-height:200px;padding:24px}.section-card__art[data-v-5e74d67d]{right:-16px;top:-16px;font-size:168px;color:#fff;opacity:.55}
