@@ -1,8 +1,10 @@
+import type { PlatformId } from 'utils/downloads';
 import techminoIcon from 'assets/images/games/techmino.webp';
 import techminoGalaxyIcon from 'assets/images/games/techmino-galaxy.webp';
+import techminoBootcampIcon from 'assets/images/games/techmino-bootcamp.webp';
 import quatrackIcon from 'assets/images/games/quatrack.webp';
 
-export type GameId = 'techmino' | 'techmino-galaxy' | 'quatrack';
+export type GameId = 'techmino' | 'techmino-galaxy' | 'techmino-bootcamp' | 'quatrack';
 
 export interface GameMedia {
   kind: 'image' | 'video';
@@ -18,17 +20,21 @@ export interface Game {
   /** URL slug under /games. */
   id: GameId;
   /** Key under `site.games.catalog` in the locale messages. */
-  key: 'techmino' | 'techminoGalaxy' | 'quatrack';
+  key: 'techmino' | 'techminoGalaxy' | 'techminoBootcamp' | 'quatrack';
   name: string;
   /** Repository name in the 26F-Studio GitHub organization. */
   repo: string;
   icon: string;
-  /** Release assets follow `<repo>_<platform file>` on the latest GitHub release. */
+  /** The latest GitHub release has every platform, named `<repo>_<platform file>`. */
   packaged: boolean;
+  /** Exact release asset names when they do not follow `packaged`; only these platforms are offered. */
+  releaseFiles?: Partial<Record<PlatformId, string>>;
   /** Separately hosted Web build; a plain link, never a router destination. */
   webPlay?: string;
   wiki?: string;
   media: GameMedia[];
+  /** Kept in the catalogue but without a game page, listing or menu entry. */
+  hidden?: boolean;
 }
 
 export const githubOrg = 'https://github.com/26F-Studio';
@@ -55,6 +61,8 @@ export const games: readonly Game[] = [
     repo: 'Techmino_Galaxy',
     icon: techminoGalaxyIcon,
     packaged: false,
+    // Replaced on the site by Techmino Bootcamp; its Web build stays online.
+    hidden: true,
     webPlay: '/play/techmino-galaxy/',
     media: [
       { kind: 'video', src: '/media/games/techmino-galaxy/marathon.webm', poster: '/media/games/techmino-galaxy/marathon.webp', caption: 'galaxyMarathon' },
@@ -62,6 +70,16 @@ export const games: readonly Game[] = [
       { kind: 'image', src: '/media/games/techmino-galaxy/acry.webp', caption: 'galaxyAcry' },
       { kind: 'video', src: '/media/games/techmino-galaxy/title.webm', poster: '/media/games/techmino-galaxy/title.webp', caption: 'galaxyTitle' },
     ],
+  },
+  {
+    id: 'techmino-bootcamp',
+    key: 'techminoBootcamp',
+    name: 'Techmino Bootcamp',
+    repo: 'Techmino-Bootcamp',
+    icon: techminoBootcampIcon,
+    packaged: false,
+    releaseFiles: { windows64: 'Techmino_Bootcamp.zip' },
+    media: [],
   },
   {
     id: 'quatrack',
@@ -77,6 +95,9 @@ export const games: readonly Game[] = [
     ],
   },
 ];
+
+/** The games shown on the site. */
+export const listedGames = games.filter(game => !game.hidden);
 
 export const repoUrl = (game: Game) => `${githubOrg}/${game.repo}`;
 export const releasesUrl = (game: Game) => `${repoUrl(game)}/releases`;

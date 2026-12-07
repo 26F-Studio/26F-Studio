@@ -14,7 +14,9 @@ Game pages show screenshots and videos listed in `src/constants/games.ts`. The f
 
 To add gallery media, put the WebP or WebM file in `public/media/games/<game>/`, list it in that game's `media` in `src/constants/games.ts`, and add its caption under `site.games.media` in both locales.
 
-Downloads come from each packaged game's latest GitHub release: Windows (x64 and x86), macOS (dmg and installer), Linux and Android, each with a gh-proxy.com mirror link. The visitor's own platform is listed first and marked as recommended. There is no iOS build, so iPhone and iPad visitors get no recommendation and the home tile links to the releases page. Techmino Galaxy is not packaged yet; its page offers the Web build and the releases page. Platforms and release asset names are defined in `src/utils/downloads.ts`.
+Downloads come from each packaged game's latest GitHub release: Windows (x64 and x86), macOS (dmg and installer), Linux and Android, each with a gh-proxy.com mirror link. The visitor's own platform is listed first and marked as recommended. There is no iOS build, so iPhone and iPad visitors get no recommendation and the home tile links to the releases page. Platforms and standard release asset names are defined in `src/utils/downloads.ts`; a game whose release uses other names lists them in `releaseFiles`, as Techmino Bootcamp does for its Windows x64 zip.
+
+Techmino Galaxy is hidden with `hidden: true` in `src/constants/games.ts`: it has no game page, listing or menu entry, and Techmino Bootcamp takes its place. Its catalogue entry, text and media stay in the code, and its Web build at `/play/techmino-galaxy/` still runs. Removing the flag brings everything back.
 
 ## Website design: Field Manual
 

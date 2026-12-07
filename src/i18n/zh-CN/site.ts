@@ -14,6 +14,7 @@ export default {
       items: {
         techmino: { label: 'Techmino', description: '现代方块堆叠游戏，拥有上百种模式。' },
         techminoGalaxy: { label: 'Techmino Galaxy', description: '下一代 Techmino。' },
+        techminoBootcamp: { label: 'Techmino Bootcamp', description: '用最少的按键放好每一块。' },
         quatrack: { label: 'Quatrack', description: '几何风格的音乐节奏游戏。' },
         all: { label: '全部游戏', description: '比较各款游戏，选择你要的下载。' },
       },
@@ -130,6 +131,11 @@ export default {
         description: 'Techmino Galaxy 是下一代 Techmino。它既能原生运行，也能在浏览器中运行，支持使用 26F 账号登录，并延续了前作公开开发的方式。\n\n已登记的网页版是最快的上手方式：无需安装，并且支持从本站登录。',
         facts: '浏览器内运行;26F 账号登录;开发中',
       },
+      techminoBootcamp: {
+        tagline: '方块研究所·训练营：练习用最少的按键放好每一块。',
+        description: 'Techmino Bootcamp（方块研究所——训练营）是一款极简操作练习工具，也是未来 Techmino 系列游戏的起点。每一块都会提示最短的按键顺序，并统计失误和多余操作，帮你同时练出速度和准确度。\n\n提供标准、挖掘和对战三种练习，还可以开启强制 180° 旋转、自动撤销错误等选项。目前支持 Windows，使用键盘操作。',
+        facts: '极简操作练习;标准·挖掘·对战;Windows 桌面端',
+      },
       quatrack: {
         tagline: '26F Studio 出品的音乐游戏。',
         description: '欢迎来到 Quatrack！跟着音乐节拍敲击键盘或点击屏幕，欣赏几何风格的动画，冲击更高分数，挑战你自己的纪录。',
@@ -143,7 +149,7 @@ export default {
   about: {
     title: '关于我们',
     lead: '我们公开地做游戏，邀请每个人一起玩、一起读、一起建设。',
-    body: '26F Studio 是一家独立游戏工作室。Techmino、Techmino Galaxy 和 Quatrack 都在公开仓库中开发，任何人都可以关注进展、阅读代码并提交修复。\n\n“Play Openly with the world”不只是一句口号，也是我们的工作方式：游戏免费，源码放在 GitHub 上，接下来做什么由社区一起决定。',
+    body: '26F Studio 是一家独立游戏工作室。Techmino、Techmino Bootcamp 和 Quatrack 都在公开仓库中开发，任何人都可以关注进展、阅读代码并提交修复。\n\n“Play Openly with the world”不只是一句口号，也是我们的工作方式：游戏免费，源码放在 GitHub 上，接下来做什么由社区一起决定。',
     join: '加入我们',
     joinBody: '没有申请表。挑一个 issue、提一个 pull request，或者来 Discord 打个招呼。',
     contribute: '在 GitHub 上参与贡献',

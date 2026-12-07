@@ -1,6 +1,6 @@
 import type { RouteRecordRaw } from 'vue-router';
 
-import { games } from 'constants/games';
+import { listedGames } from 'constants/games';
 import { navigation } from 'constants/navigation';
 
 const shell = {
@@ -18,7 +18,7 @@ const routes: RouteRecordRaw[] = [
       { path: '', redirect: '/home' },
       { name: 'home', path: 'home', components: { ...content, default: () => import('pages/HomePage.vue') } },
       { name: 'games', path: 'games', components: { ...content, default: () => import('pages/GamesPage.vue') } },
-      ...games.map(({ id }) => ({ path: `games/${id}`, components: { ...content, default: () => import('pages/GamePage.vue') }, props: { default: { gameId: id } } })),
+      ...listedGames.map(({ id }) => ({ path: `games/${id}`, components: { ...content, default: () => import('pages/GamePage.vue') }, props: { default: { gameId: id } } })),
       ...navigation.filter(({ key }) => key === 'resources' || key === 'utilities').map(({ key, to }) => ({ path: to.slice(1), components: { ...content, default: () => import('pages/SectionPage.vue') }, props: { default: { section: key } } })),
       { name: 'about', path: 'about', components: { ...content, default: () => import('pages/AboutPage.vue') } },
       { name: 'brand', path: 'about/brand', components: { ...content, default: () => import('pages/BrandPage.vue') } },

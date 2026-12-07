@@ -2,7 +2,7 @@
 import { useI18n } from 'vue-i18n';
 
 import LogoText from 'components/LogoText.vue';
-import { games, githubOrg, releasesUrl } from 'constants/games';
+import { githubOrg, listedGames, releasesUrl } from 'constants/games';
 import { discordUrl, navigation } from 'constants/navigation';
 import { useAccountStore } from 'stores/account';
 import { downloadOptions } from 'utils/downloads';
@@ -20,7 +20,7 @@ const platformMarks: Record<string, string> = {
   macosPkg: macosMark,
 };
 // The build for the visitor's own device; without one (iOS) the tile links to the releases page.
-const gameTiles = games.map(game => ({ game, primary: downloadOptions(game).find(option => option.recommended) }));
+const gameTiles = listedGames.map(game => ({ game, primary: downloadOptions(game).find(option => option.recommended) }));
 </script>
 
 <template>

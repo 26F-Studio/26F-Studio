@@ -14,7 +14,7 @@ export interface DownloadOption {
   recommended: boolean;
 }
 
-// Display order; files follow `<repo>_<file>` on the latest release.
+// Display order; the standard asset of each platform is `<repo>_<file>` on the latest release.
 const platforms: Record<PlatformId, { file: string; icon: string }> = {
   windows64: { file: 'Windows_x64.zip', icon: 'mdi-microsoft-windows' },
   windows32: { file: 'Windows_x86.zip', icon: 'mdi-microsoft-windows-classic' },
@@ -33,14 +33,15 @@ function visitorPlatform(): PlatformId | null {
   return 'windows64';
 }
 
-/** Every packaged download of a game, the visitor's own platform first. */
+/** Every released download of a game, the visitor's own platform first. */
 export function downloadOptions(game: Game): DownloadOption[] {
-  if (!game.packaged) return [];
   const own = visitorPlatform();
   return (Object.keys(platforms) as PlatformId[])
-    .map(platform => {
-      const url = `${repoUrl(game)}/releases/latest/download/${game.repo}_${platforms[platform].file}`;
-      return { platform, icon: platforms[platform].icon, url, mirror: `https://gh-proxy.com/${url}`, recommended: platform === own };
+    .flatMap(platform => {
+      const file = game.releaseFiles ? game.releaseFiles[platform] : game.packaged ? `${game.repo}_${platforms[platform].file}` : undefined;
+      if (!file) return [];
+      const url = `${repoUrl(game)}/releases/latest/download/${file}`;
+      return [{ platform, icon: platforms[platform].icon, url, mirror: `https://gh-proxy.com/${url}`, recommended: platform === own }];
     })
     .sort((a, b) => Number(b.recommended) - Number(a.recommended));
 }

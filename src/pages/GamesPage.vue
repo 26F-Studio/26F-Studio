@@ -2,15 +2,15 @@
 import { onMounted, reactive } from 'vue';
 import { useI18n } from 'vue-i18n';
 
-import { games } from 'constants/games';
+import { listedGames } from 'constants/games';
 import { downloadOptions, latestRelease } from 'utils/downloads';
 
 const { t } = useI18n();
 const tags = reactive<Record<string, string | null>>({});
-const tiles = games.map(game => ({ game, primary: downloadOptions(game).find(option => option.recommended) }));
+const tiles = listedGames.map(game => ({ game, primary: downloadOptions(game).find(option => option.recommended) }));
 
 onMounted(() => {
-  for (const game of games) void latestRelease(game).then(release => { tags[game.id] = release?.tag ?? null; });
+  for (const game of listedGames) void latestRelease(game).then(release => { tags[game.id] = release?.tag ?? null; });
 });
 </script>
 

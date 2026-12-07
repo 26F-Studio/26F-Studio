@@ -80,7 +80,8 @@ The production image is built from `Dockerfile` with the `ACCOUNT_HOST`/`GAME_HO
 - **Data fetching**: account requests go through `accountApi` (`boot/axios`) or the Better Auth client in `stores/account.ts`; keep the explicit credential and cache policies of the existing requests.
 - **Event flow**: use `EventBus` for app-level UI events (`bus.ts`, `drawer` event type).
 - **Game media**: add WebP/WebM files under `public/media/games/<game>/`, list them in the game's `media` in `src/constants/games.ts`, and add the caption key under `site.games.media` in both locales.
-- **Downloads**: platforms and release asset names live in `src/utils/downloads.ts`; only GitHub release assets are offered (no App Store or TestFlight), and iOS gets no recommended build.
+- **Downloads**: platforms and standard release asset names live in `src/utils/downloads.ts`; a game whose release uses other names lists them in its `releaseFiles` (only those platforms are offered). Only GitHub release assets are offered (no App Store or TestFlight), and iOS gets no recommended build.
+- **Hidden games**: `hidden: true` in `src/constants/games.ts` drops a game's page, listings and menu entries (`listedGames`, filtered navigation) while keeping its data; Techmino Galaxy is hidden this way.
 - **Routing conventions**:
   - history mode (`vueRouterMode: 'history'`)
   - centralized routes in `src/router/routes.ts`

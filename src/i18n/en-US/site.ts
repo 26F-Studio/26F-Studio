@@ -14,6 +14,7 @@ export default {
       items: {
         techmino: { label: 'Techmino', description: 'Modern block stacking with more than 100 modes.' },
         techminoGalaxy: { label: 'Techmino Galaxy', description: 'The next generation of Techmino.' },
+        techminoBootcamp: { label: 'Techmino Bootcamp', description: 'Practise placing pieces with the fewest key presses.' },
         quatrack: { label: 'Quatrack', description: 'A geometric rhythm game.' },
         all: { label: 'All games', description: 'Compare the games and pick a download.' },
       },
@@ -130,6 +131,11 @@ export default {
         description: 'Techmino Galaxy is the next generation of Techmino. It runs natively and in the browser, signs in with your 26F account and keeps the open development model of the original.\n\nThe registered Web build is the quickest way in: it needs no install and supports sign-in from this site.',
         facts: 'Runs in the browser;26F account sign-in;In development',
       },
+      techminoBootcamp: {
+        tagline: 'Train to place every piece with the fewest key presses.',
+        description: 'Techmino Bootcamp is a minimal-input practice tool and the starting point for future Techmino series games. For every piece it shows the shortest key sequence, and it counts faults and extra inputs so you build speed and accuracy together.\n\nPractise in standard, dig and versus modes, with options such as requiring 180° rotation and undoing mistakes automatically. It runs on Windows and is played with the keyboard.',
+        facts: 'Minimal-input practice;Standard, dig and versus;Windows desktop',
+      },
       quatrack: {
         tagline: 'The music game produced by 26F Studio.',
         description: 'Welcome to Quatrack. Hit the keyboard or tap the screen with the beat, enjoy the geometric animation, push for higher scores and challenge your own records.',
@@ -143,7 +149,7 @@ export default {
   about: {
     title: 'About Us',
     lead: 'We make games in the open and invite everyone to play, read and build along.',
-    body: '26F Studio is an independent game studio. Techmino, Techmino Galaxy and Quatrack are all developed in public repositories, so anyone can follow the work, read the code and send a fix.\n\nPlay Openly with the world is how we work, not only a slogan: the games are free, the source is on GitHub, and the community shapes what gets built next.',
+    body: '26F Studio is an independent game studio. Techmino, Techmino Bootcamp and Quatrack are all developed in public repositories, so anyone can follow the work, read the code and send a fix.\n\nPlay Openly with the world is how we work, not only a slogan: the games are free, the source is on GitHub, and the community shapes what gets built next.',
     join: 'Join us',
     joinBody: 'There is no application form. Pick an issue, open a pull request, or say hello on Discord.',
     contribute: 'Contribute on GitHub',
