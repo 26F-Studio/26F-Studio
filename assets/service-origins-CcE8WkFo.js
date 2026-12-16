@@ -1,0 +1,1 @@
+function o(n,i){return i}const a=o("",window.location.origin),s=o("",`${window.location.origin}/cadence`),e=o("",window.location.origin);if(new URL(e).origin!==e)throw new Error("Tessera issuer must be an exact origin");const r=n=>`${window.location.origin}${n}`,c=n=>n?new URL(n,`${a}/`).href:void 0;export{c as a,r as b,s as c,e as d,a as t};
