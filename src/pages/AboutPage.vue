@@ -15,7 +15,7 @@ const { t } = useI18n();
         <p class="f-text">{{ t('site.about.lead') }}</p>
       </header>
       <div class="f-card f-card--blue about__slogan">
-        <img src="~assets/images/playOpenly.svg" :alt="t('site.home.heroAlt')" />
+        <img src="~assets/images/playUnderstandJoy.svg" :alt="t('site.home.heroAlt')" />
       </div>
     </section>
     <section class="f-card f-card--paper about__body">

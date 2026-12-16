@@ -1,0 +1,86 @@
+<svg
+  width="100%"
+  height="100%"
+  viewBox="0 0 501 318"
+  fill="white"
+  xmlns="http://www.w3.org/2000/svg"
+  role="img"
+  aria-labelledby="slogan"
+>
+  <title id="slogan">Play. Understand. Joy.</title>
+
+  <!-- Play. — the original block lettering -->
+  <g transform="translate(65 45) scale(1.2) translate(-146.257 -76.225)">
+    <path fill-rule="evenodd" d="M154.89 100.133H159.831C168.08 100.133 174.076 96.78 174.076 88.155S168 76.225 159.831 76.225H146.257V108.325H154.89Z M154.89 92.467H159.927Q164.963 92.467 164.963 88.155Q164.963 83.891 159.927 83.891H154.89Z" />
+    <path d="M176.938 108.325H185.571V76.225H176.938Z" />
+    <path fill-rule="evenodd" d="M207.336 108.325H212.229V101.762H210.838Q209.687 101.762 209.687 100.372V93.234Q209.687 84.178 199.854 84.178C195 84.178 190.74 86.1 187.766 88.778L191.604 95.102Q195.2 91.413 199.374 91.413Q201.93 91.413 202.227 93.354L195.873 95.294Q188.438 97.5 188.438 102.864Q188.438 108.852 194.625 108.852Q200.4 108.852 202.012 101.985V103.822Q202.012 108.325 207.336 108.325Z M202.012 99.318V98.613L198.127 99.989Q196.112 100.6 196.112 101.666Q196.112 102.864 197.935 102.864Q202.012 102.864 202.012 99.318Z" />
+    <path id="y" d="M217.829 117.285Q219.557 117.716 221.379 117.716C226.7 117.716 229.76 115.28 231.739 109.475L239.989 84.658H230.109L227.806 93.138L225.936 102.959L224.113 93.138L221.858 84.658H212.169L219.748 106.696H224.895L224.449 107.846Q223.6 110.146 221.091 110.146Q218 110.146 215.239 107.415L212.265 114.937Q214.3 116.42 217.829 117.285Z" />
+    <path id="period" d="M240.8 100.132H249.433V108.325H240.8Z" />
+  </g>
+
+  <!-- Understand. -->
+  <!-- One-sided clearances at stroke crossings. -->
+  <defs>
+    <path id="loop" d="M47 77C2 77 -6 159 21 151C43 145 61 102 46 105" />
+    <path id="bowl" d="M153 158C160 130 184 125 184 148C175 193 144 194 153 158Z" />
+    <path id="crossbar" d="M297 119L355 115" />
+    <path id="de-rise" d="M187 184C195 184 249 133 221 133" />
+    <mask id="final-nd" maskUnits="userSpaceOnUse" x="380" y="125" width="70" height="70">
+      <rect x="380" y="125" width="70" height="70" />
+      <use href="#bowl" x="287" fill="none" stroke="black" stroke-width="11" />
+    </mask>
+    <mask id="under-de" maskUnits="userSpaceOnUse" x="190" y="145" width="60" height="50">
+      <rect x="190" y="145" width="60" height="50" />
+      <use href="#de-rise" fill="none" stroke="black" stroke-width="11" />
+    </mask>
+    <mask id="under-loop" maskUnits="userSpaceOnUse" x="0" y="95" width="120" height="100">
+      <rect width="120" height="195" />
+      <use href="#loop" fill="none" stroke="black" stroke-width="11" />
+    </mask>
+    <mask id="below-crossbar" maskUnits="userSpaceOnUse" x="290" y="110" width="60" height="90">
+      <rect width="350" height="200" />
+      <use href="#crossbar" fill="none" stroke="black" stroke-width="11" />
+    </mask>
+  </defs>
+  <g fill="none" stroke="white" stroke-width="6.6" stroke-linecap="round" stroke-linejoin="round">
+    <use href="#loop" />
+    <path d="M46 105C38.5 106.5 31.5 126.25 29.75 145.625" />
+    <path mask="url(#under-loop)" d="M29.75 145.625C28 165 31.5 184 45 184C66 184 85 132 91 105C85 132 68 184 85 184C92 184 99 174 102 159" />
+    <!-- Both n exits and the t exit meet the next bowl on its (1,-4) tangent. -->
+    <path id="n" d="M107 134L97 184C105 155 119 133 132 133C151 133 121 184 138 184C145 184 150 170 153 158" />
+    <use href="#bowl" />
+    <!-- Keep the d-to-e upstroke intact; only the returning arc passes behind it. -->
+    <path d="M195 93L184 148C180 168 177 184 187 184" />
+    <use href="#de-rise" />
+    <path d="M221 133C206 133 194 159 201 174.85" />
+    <path mask="url(#under-de)" d="M201 174.85C203.1 179.605 208 184 215 184C227 184 237 169 240 154" />
+    <path d="M244 134L234 184C239 159 250 133 261 133
+             C268 133 263 144 270 144C273 144 275 142 278 139
+             C282 135 286 133 292 133Q299 133 302 140" />
+    <path d="M278 139C275 142 274 145 274 148
+             C274 158 295 157 295 169C295 178 287 184 277 184
+             C269 184 263 180 262 174" />
+    <path d="M277 184C294 184 306 171 311 151" />
+    <path d="M211 76C235 -21 348 1 327 93C325 102 322 112 320.3 117" />
+    <use href="#crossbar" />
+    <path mask="url(#below-crossbar)" d="M319.7 118C317 128 313 143 311 151
+             C307 167 305 184 319 184C329 184 337 170 340 158" />
+    <use href="#bowl" x="187" />
+    <path d="M374 133L371 148C367 168 363 184 373 184C380 184 386 174 389 159" />
+    <g mask="url(#final-nd)">
+      <use href="#n" x="287" />
+    </g>
+    <use href="#bowl" x="287" />
+    <path d="M482 93L471 148C467 168 464 184 474 184Q479 184 483 165" />
+    <path d="M274 213C278 326 476 345 487 207" />
+  </g>
+  <circle cx="491" cy="181" r="5.3" />
+
+  <!-- Joy. -->
+  <g transform="translate(323 215) scale(1.32)">
+    <path d="M2 0H25V20C25 29 20 33 12 33C5 33 0 29 0 21H8.6C8.6 24 10 25.4 12.4 25.4S16.3 24 16.3 20V7.6H2Z" />
+    <path fill-rule="evenodd" d="M40.5 8C48.5 8 53 12.7 53 20.4S48.5 32.8 40.5 32.8S28 28.1 28 20.4S32.5 8 40.5 8Z M40.5 14.5Q36.6 14.5 36.6 20.4T40.5 26.3T44.4 20.4T40.5 14.5Z" />
+    <use href="#y" x="-159" y="-76.225" />
+    <use href="#period" x="-159" y="-76.225" />
+  </g>
+</svg>

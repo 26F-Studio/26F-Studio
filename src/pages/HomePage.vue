@@ -31,7 +31,7 @@ const gameTiles = listedGames.map(game => ({ game, primary: downloadOptions(game
           <LogoText :rem="2.6" />
           <span class="f-h4">{{ t('site.studio') }}</span>
         </div>
-        <img class="home__hero-art" src="~assets/images/playOpenly.svg" :alt="t('site.home.heroAlt')" />
+        <img class="home__hero-art" src="~assets/images/playUnderstandJoy.svg" :alt="t('site.home.heroAlt')" />
         <q-icon name="r_arrow_outward" class="f-arrow home__hero-arrow" />
       </router-link>
       <div class="home__top-rows">

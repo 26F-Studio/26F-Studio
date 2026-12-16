@@ -39,7 +39,7 @@ async function copy(hex: string) {
         <figcaption class="f-strong">{{ t('site.brand.script') }}</figcaption>
       </figure>
       <figure class="f-card f-card--raised brand__logo">
-        <img src="~assets/images/playOpenly.svg" alt="" />
+        <img src="~assets/images/playUnderstandJoy.svg" alt="" />
         <figcaption class="f-strong">{{ t('site.brand.slogan') }}</figcaption>
       </figure>
     </section>
