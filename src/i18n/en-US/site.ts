@@ -128,6 +128,7 @@ export default {
       techmino: {
         tagline: 'A collection of modern block-game rules, more ways to play, and something new.',
         description: 'Welcome to Techmino, a block-stacking game by 26F Studio. Immerse yourself in dozens of modes of this modern yet familiar game, with a variety of difficulties so everyone can have a great time.\n\nHang out and challenge your friends and players around the world in the multiplayer modes, and discover the easter eggs hidden all over the game.',
+        notice: 'Online features are being fixed; please wait for the v0.17.22 release!',
         facts: 'Dozens of modes;Online multiplayer;Cloud saves',
       },
       techminoGalaxy: {

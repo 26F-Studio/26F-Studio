@@ -8,11 +8,12 @@ import { GameId, games, issuesUrl, releasesUrl, repoUrl } from 'constants/games'
 import { downloadOptions, latestRelease, LatestRelease } from 'utils/downloads';
 
 const props = defineProps<{ gameId: GameId }>();
-const { t, locale } = useI18n();
+const { t, te, locale } = useI18n();
 const route = useRoute();
 
 // Routes are generated from the catalog, so the lookup cannot miss.
 const game = games.find(item => item.id === props.gameId)!;
+const noticeKey = `site.games.catalog.${game.key}.notice`;
 const options = downloadOptions(game);
 // The hero offers only the build for this device; iOS has none.
 const primary = options.find(option => option.recommended);
@@ -108,6 +109,10 @@ onMounted(async () => {
     <section class="f-card f-card--paper game__about">
       <h2 class="f-h4">{{ t('site.games.about') }}</h2>
       <p class="f-text f-prose q-mt-md">{{ t(`site.games.catalog.${game.key}.description`) }}</p>
+      <q-banner v-if="te(noticeKey)" class="f-banner bg-warning text-black q-mt-md" role="note">
+        <template #avatar><q-icon name="mdi-wrench" /></template>
+        {{ t(noticeKey) }}
+      </q-banner>
     </section>
 
     <section id="downloads" ref="downloads" class="game__section game__downloads">
