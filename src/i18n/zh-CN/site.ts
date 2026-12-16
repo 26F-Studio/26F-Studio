@@ -12,7 +12,7 @@ export default {
       label: '游戏',
       description: '我们做的所有游戏：免费游玩，源码公开。',
       items: {
-        techmino: { label: 'Techmino', description: '现代方块堆叠游戏，拥有上百种模式。' },
+        techmino: { label: 'Techmino', description: '现代方块堆叠游戏，拥有数十种模式。' },
         techminoGalaxy: { label: 'Techmino Galaxy', description: '下一代 Techmino。' },
         techminoBootcamp: { label: 'Techmino Bootcamp', description: '用最少的按键放好每一块。' },
         quatrack: { label: 'Quatrack', description: '几何风格的音乐节奏游戏。' },
@@ -62,7 +62,7 @@ export default {
     copyright: '© 2019–{year} 26F Studio.',
   },
   home: {
-    heroAlt: 'Play Openly with the world.',
+    heroAlt: '在游玩中获取领悟的快乐',
     heroLabel: '浏览我们的游戏',
     logoAlt: '26F',
     github: '看看我们的\nGitHub 仓库',
@@ -84,7 +84,7 @@ export default {
   },
   games: {
     title: '游戏',
-    lead: '三款游戏，一个工作室。每一款都免费，并且公开开发。',
+    lead: '已公开的游戏们',
     details: '游戏页面',
     latest: '最新版本 {tag}',
     released: '发布于 {date}',
@@ -107,14 +107,14 @@ export default {
     media: {
       techminoBattle: '两个机器人实时对战',
       techminoSprint: '竞速模式',
-      galaxyMarathon: '机器人游玩马拉松模式',
+      galaxyMarathon: '马拉松模式',
       galaxyGela: 'Gela 模式',
       galaxyAcry: 'Acry 模式',
       galaxyTitle: 'Techmino Galaxy 标题动画',
-      bootcampStd: '标准练习：出现多余操作后，提示最短的按键顺序',
-      bootcampDig: '机器人游玩挖掘练习',
-      bootcampVs: '机器人游玩对战练习，下方灰色的是送来的垃圾行',
-      bootcampHome: '主菜单，全程只用键盘操作',
+      bootcampStd: '标准模式，出现多余操作时会提示正确的按键顺序',
+      bootcampDig: '挖掘模式',
+      bootcampVs: '模拟对战模式',
+      bootcampHome: '主菜单',
       quatrackRainbow: '机器人游玩《Rings of Rainbow》（Normal-9）',
       quatrackLogo: 'Quatrack 标志美术',
     },
@@ -127,8 +127,8 @@ export default {
     catalog: {
       techmino: {
         tagline: '集合各种现代方块规则，更多玩法，全新体验。',
-        description: '欢迎来到 Techmino，一款来自 26F Studio 的现代方块堆叠游戏！在这里，你可以在上百种游戏模式与丰富多样的难度选项中收获有趣的方块体验，在现代简约的风格中找回儿时游戏的味道。游戏模式难度不一，适合所有水平的玩家。\n\n在多人模式中，你可以向好友和全球玩家发起挑战。游戏中还藏着许多彩蛋，等待你去发掘。',
-        facts: '上百种模式;在线多人;云存档',
+        description: '欢迎来到 Techmino，一款来自 26F Studio 的现代方块堆叠游戏！在这里，你可以在数十种游戏模式与丰富多样的难度选项中收获有趣的方块体验，在现代简约的风格中找回儿时游戏的味道。游戏模式难度不一，适合所有水平的玩家。\n\n在多人模式中，你可以向好友和全球玩家发起挑战。游戏中还藏着许多彩蛋，等待你去发掘。',
+        facts: '数十种模式;在线多人;云存档',
       },
       techminoGalaxy: {
         tagline: '下一代 Techmino，更多功能，更多乐趣。',
@@ -137,8 +137,8 @@ export default {
       },
       techminoBootcamp: {
         tagline: '方块研究所·训练营：练习用最少的按键放好每一块。',
-        description: 'Techmino Bootcamp（方块研究所——训练营）是一款极简操作练习工具，也是未来 Techmino 系列游戏的起点。每一块都会提示最短的按键顺序，并统计失误和多余操作，帮你同时练出速度和准确度。\n\n提供标准、挖掘和对战三种练习，还可以开启强制 180° 旋转、自动撤销错误等选项。目前支持 Windows，使用键盘操作。',
-        facts: '极简操作练习;标准·挖掘·对战;Windows 桌面端',
+        description: 'Techmino Bootcamp（方块研究所——训练营）是专为练习极简操作而设计的游戏，提供标准、挖掘、对战三种模式，当落块不符合极简操作规范时会提示正确的按键顺序并允许撤销。\n\n设置中可开启是否强制要求三旋、自动撤销错误等控制宽容度的选项。',
+        facts: '极简操作练习;专业统计数据',
       },
       quatrack: {
         tagline: '26F Studio 出品的音乐游戏。',
@@ -152,10 +152,10 @@ export default {
   },
   about: {
     title: '关于我们',
-    lead: '我们公开地做游戏，邀请每个人一起玩、一起读、一起建设。',
-    body: '26F Studio 是一家独立游戏工作室。Techmino、Techmino Bootcamp 和 Quatrack 都在公开仓库中开发，任何人都可以关注进展、阅读代码并提交修复。\n\n“Play Openly with the world”不只是一句口号，也是我们的工作方式：游戏免费，源码放在 GitHub 上，接下来做什么由社区一起决定。',
+    lead: '一群好玩的人，做点好玩的游戏。',
+    body: '26F Studio 是一家独立游戏工作室，主要作品是 Techmino 系列游戏。\n大多数项目都在公开 GitHub 仓库中开发，你可以随时关注进展、阅读代码甚至申请提交更改。',
     join: '加入我们',
-    joinBody: '没有申请表。挑一个 issue、提一个 pull request，或者来 Discord 打个招呼。',
+    joinBody: '不用申请，你可以在项目里挑一个 issue、提一个 pull request，或者来 QQ群（1076512607）、Discord 打个招呼！',
     contribute: '在 GitHub 上参与贡献',
     chat: '在 Discord 上聊天',
     games: '查看游戏',

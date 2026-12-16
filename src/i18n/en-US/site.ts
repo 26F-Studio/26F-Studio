@@ -12,7 +12,7 @@ export default {
       label: 'Games',
       description: 'Everything we make, free to play and open to read.',
       items: {
-        techmino: { label: 'Techmino', description: 'Modern block stacking with more than 100 modes.' },
+        techmino: { label: 'Techmino', description: 'Modern block stacking with dozens of modes.' },
         techminoGalaxy: { label: 'Techmino Galaxy', description: 'The next generation of Techmino.' },
         techminoBootcamp: { label: 'Techmino Bootcamp', description: 'Practise placing pieces with the fewest key presses.' },
         quatrack: { label: 'Quatrack', description: 'A geometric rhythm game.' },
@@ -62,7 +62,7 @@ export default {
     copyright: '© 2019–{year} 26F Studio.',
   },
   home: {
-    heroAlt: 'Play Openly with the world.',
+    heroAlt: 'Play. Understand. Joy.',
     heroLabel: 'Browse our games',
     logoAlt: '26F',
     github: 'Check out our\nGitHub repos',
@@ -107,14 +107,14 @@ export default {
     media: {
       techminoBattle: 'Two bots battle in real time',
       techminoSprint: 'A sprint run',
-      galaxyMarathon: 'A marathon run, played by a bot',
+      galaxyMarathon: 'Marathon mode',
       galaxyGela: 'Gela mode',
       galaxyAcry: 'Acry mode',
       galaxyTitle: 'Techmino Galaxy title sequence',
-      bootcampStd: 'Standard practice: after a finesse fault, the shortest inputs are shown',
-      bootcampDig: 'Dig practice, played by a bot',
-      bootcampVs: 'Versus practice, played by a bot; the grey rows are incoming garbage',
-      bootcampHome: 'Home menu, operated entirely by keyboard',
+      bootcampStd: 'Standard mode: Hint will appear on extra inputs',
+      bootcampDig: 'Dig mode',
+      bootcampVs: 'Simulated versus mode',
+      bootcampHome: 'Home menu',
       quatrackRainbow: '“Rings of Rainbow” (Normal-9), played by a bot',
       quatrackLogo: 'Quatrack logo artwork',
     },
@@ -127,8 +127,8 @@ export default {
     catalog: {
       techmino: {
         tagline: 'A collection of modern block-game rules, more ways to play, and something new.',
-        description: 'Welcome to Techmino, a block-stacking game by 26F Studio. Immerse yourself in more than 100 modes of this modern yet familiar game, with a variety of difficulties so everyone can have a great time.\n\nHang out and challenge your friends and players around the world in the multiplayer modes, and discover the easter eggs hidden all over the game.',
-        facts: '100+ modes;Online multiplayer;Cloud saves',
+        description: 'Welcome to Techmino, a block-stacking game by 26F Studio. Immerse yourself in dozens of modes of this modern yet familiar game, with a variety of difficulties so everyone can have a great time.\n\nHang out and challenge your friends and players around the world in the multiplayer modes, and discover the easter eggs hidden all over the game.',
+        facts: 'Dozens of modes;Online multiplayer;Cloud saves',
       },
       techminoGalaxy: {
         tagline: 'The next generation of Techmino, with more features and more fun.',
@@ -137,8 +137,8 @@ export default {
       },
       techminoBootcamp: {
         tagline: 'Train to place every piece with the fewest key presses.',
-        description: 'Techmino Bootcamp is a minimal-input practice tool and the starting point for future Techmino series games. For every piece it shows the shortest key sequence, and it counts faults and extra inputs so you build speed and accuracy together.\n\nPractise in standard, dig and versus modes, with options such as requiring 180° rotation and undoing mistakes automatically. It runs on Windows and is played with the keyboard.',
-        facts: 'Minimal-input practice;Standard, dig and versus;Windows desktop',
+        description: 'Techmino Bootcamp is a game designed specifically for practising Finesse. It offers standard, dig and versus modes; on finesse fault, game will show the correct input sequence and optional undo.\n\nSettings include options that control how forgiving the game is, such as requiring 180° rotation and automatically undoing mistakes.',
+        facts: 'Minimal-input practice;Professional statistics',
       },
       quatrack: {
         tagline: 'The music game produced by 26F Studio.',
@@ -152,10 +152,10 @@ export default {
   },
   about: {
     title: 'About Us',
-    lead: 'We make games in the open and invite everyone to play, read and build along.',
-    body: '26F Studio is an independent game studio. Techmino, Techmino Bootcamp and Quatrack are all developed in public repositories, so anyone can follow the work, read the code and send a fix.\n\nPlay Openly with the world is how we work, not only a slogan: the games are free, the source is on GitHub, and the community shapes what gets built next.',
+    lead: 'A toy organization for toy projects.',
+    body: '26F Studio is an independent game studio, best known for the Techmino series.\nMost of our projects are developed in public GitHub repositories, so you can follow progress, read the code, and even propose changes.',
     join: 'Join us',
-    joinBody: 'There is no application form. Pick an issue, open a pull request, or say hello on Discord.',
+    joinBody: 'No application needed. Pick an issue, open a pull request, or come say hi in our QQ group (1076512607) or on Discord!',
     contribute: 'Contribute on GitHub',
     chat: 'Chat on Discord',
     games: 'See the games',
